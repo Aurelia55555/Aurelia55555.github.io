@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyMindX API Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #101020;
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    .card {
+      max-width: 500px;
+      margin: 60px auto;
+      padding: 28px;
+      background: #202039;
+      border-radius: 18px;
+    }
+    #result { margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>StudyMindX</h1>
+    <p>Backend connection test</p>
+    <div id="result">Verbindung wird geprüft ...</div>
+  </div>
+
+  <script>
+    const API = "https://studymindx-api.aurelia-hamann.workers.dev";
+
+    fetch(API + "/health")
+      .then(response => {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(data => {
+        document.getElementById("result").innerHTML =
+          "✅ Verbindung erfolgreich!<br><br>" +
+          "Service: " + data.service + "<br>" +
+          "Status: " + data.status;
+      })
+      .catch(error => {
+        document.getElementById("result").textContent =
+          "❌ Verbindung fehlgeschlagen: " + error.message;
+      });
+  </script>
+</body>
+</html>
