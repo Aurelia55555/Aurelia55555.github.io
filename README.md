@@ -1,2 +1,2 @@
-# Aurelia55555.github.io
-    StudyHub – smarter Lernbereich
+# studymindx.com
+    StudyMindX – smarter Lernbereich
